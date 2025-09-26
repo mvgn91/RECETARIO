@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Recetario Profesional - Calculadora de Ingredientes | MVGN Labs</title>
+        <meta name="description" content="Herramienta profesional para chefs que calcula ingredientes automáticamente. Recetas tradicionales mexicanas con precisión matemática." />
+        <meta name="keywords" content="recetario, chef, ingredientes, cocina, calculadora, recetas mexicanas, salsa roja" />
+        <meta name="author" content="Armando Ibañez - MVGN Labs" />
+
+        <!-- Open Graph -->
+        <meta property="og:title" content="Recetario Profesional - MVGN Labs" />
+        <meta property="og:description" content="Calculadora profesional de ingredientes para chefs. Recetas tradicionales con precisión matemática." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://mvgn.vercel.app" />
+
+        <!-- Twitter Card -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Recetario Profesional - MVGN Labs" />
+        <meta name="twitter:description" content="Herramienta profesional para chefs que calcula ingredientes automáticamente." />
+
+        <!-- PWA -->
+        <meta name="theme-color" content="#1e40af" />
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Styles -->
+        <link rel="stylesheet" href="./styles.css" />
+
+        <!-- Scripts -->
+        <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    </head>
+    <body>
+        <!-- Theme Toggle -->
+        <button class="theme-toggle" id="theme-toggle">
+            <i data-lucide="sun" id="theme-icon"></i>
+        </button>
+
+        <!-- Landing Page -->
+        <main class="landing-page" id="landing-page">
+            <canvas id="aurora-canvas"></canvas>
+            <h1 class="landing-title">Recetario Profesional</h1>
+
+            <div class="search-container" role="search">
+                <label for="search-input" class="sr-only">Buscar receta</label>
+                <input
+                    type="text"
+                    class="search-input"
+                    id="search-input"
+                    placeholder="Buscar receta... ej: salsa roja"
+                    autocomplete="off"
+                    aria-describedby="search-help"
+                />
+                <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+                <div id="search-help" class="sr-only">Escribe el nombre de una receta para buscar</div>
+
+                <div class="suggestions" id="suggestions" role="listbox" aria-label="Sugerencias de recetas">
+                    <div class="suggestion-item" data-recipe="salsa-roja" role="option" tabindex="0">
+                        <i data-lucide="chef-hat" aria-hidden="true"></i>
+                        <div>
+                            <div>Salsa Roja</div>
+                            <small style="color: var(--text-light)">Receta tradicional mexicana</small>
+                        </div>
+                        <span class="demo-badge">DEMO</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Popup Modal -->
+        <div class="popup-overlay" id="popup-overlay">
+            <div class="popup-modal">
+                <div class="popup-logo">MVGN Labs</div>
+                <p class="popup-message">
+                    ¡Hola! Soy <strong>Armando Ibañez</strong>, CEO de MVGN
+                    Labs. Estoy desarrollando la exportación a PDF con formato
+                    profesional optimizado para impresión. Esta funcionalidad
+                    estará disponible muy pronto. Mientras tanto, visita mi
+                    portafolio para conocer más de mis proyectos.
+                </p>
+                <div class="popup-buttons">
+                    <button
+                        class="popup-btn popup-btn-primary"
+                        id="popup-visit"
+                    >
+                        <i data-lucide="external-link"></i>
+                        Visitar MVGN
+                    </button>
+                    <button
+                        class="popup-btn popup-btn-secondary"
+                        id="popup-close"
+                    >
+                        <i data-lucide="check"></i>
+                        Entendido
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recipe Page -->
+        <main class="recipe-page" id="recipe-page">
+            <!-- Back Button -->
+            <button class="back-btn" id="back-btn" aria-label="Volver a la página de búsqueda">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                Volver a búsqueda
+            </button>
+
+            <!-- Header -->
+            <header class="recipe-header">
+                <h1 class="recipe-title" id="recipe-title">Salsa Roja</h1>
+            </header>
+
+            <!-- Left Column - Controls -->
+            <aside class="recipe-controls">
+                <!-- Recipe Image -->
+                <div class="recipe-image">
+                    <i data-lucide="image" class="image-icon"></i>
+                    <span class="image-text">Salsa Roja Casera</span>
+                </div>
+
+                <!-- Portion Controls -->
+                <div class="control-section">
+                    <h3 class="section-title">
+                        <i data-lucide="calculator" aria-hidden="true"></i>
+                        Porciones
+                    </h3>
+                    <div class="portion-controls">
+                        <div class="portion-label">
+                            <i data-lucide="utensils" aria-hidden="true"></i>
+                            ¿Cuántas porciones?
+                        </div>
+                        <div class="portion-input-group" role="group" aria-label="Control de porciones">
+                            <button class="control-btn" id="btn-menos" aria-label="Reducir porciones">
+                                <i data-lucide="minus" aria-hidden="true"></i>
+                            </button>
+                            <label for="porciones" class="sr-only">Número de porciones</label>
+                            <input
+                                type="number"
+                                id="porciones"
+                                value="1"
+                                min="1"
+                                max="10"
+                                class="portion-input"
+                                aria-describedby="portion-help"
+                            />
+                            <button class="control-btn" id="btn-mas" aria-label="Aumentar porciones">
+                                <i data-lucide="plus" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <p class="base-info" id="portion-help">Base: 1 porción (2700 ml)</p>
+                    </div>
+                </div>
+
+                <!-- Recipe Stats -->
+                <div class="recipe-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="total-ml">2700</span>
+                        <span class="stat-label">ml totales</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">45</span>
+                        <span class="stat-label">minutos</span>
+                    </div>
+                </div>
+
+                <!-- Print PDF Button -->
+                <button class="print-btn" id="print-btn" aria-describedby="pdf-info">
+                    <i data-lucide="download" aria-hidden="true"></i>
+                    Descargar PDF
+                </button>
+                <div id="pdf-info" class="sr-only">Función en desarrollo, se mostrará información del CEO</div>
+            </aside>
+
+            <!-- Right Column - Tabbed Content -->
+            <main class="recipe-content">
+                <!-- Tab Navigation -->
+                <nav class="tab-navigation">
+                    <button class="tab-btn active" data-tab="ingredients">
+                        <i data-lucide="shopping-basket"></i>
+                        Ingredientes
+                    </button>
+                    <button class="tab-btn" data-tab="procedure">
+                        <i data-lucide="list-checks"></i>
+                        Preparación
+                    </button>
+                </nav>
+
+                <!-- Tab Contents -->
+                <div class="tab-content">
+                    <!-- Ingredients Tab -->
+                    <div class="tab-pane active" id="ingredients-tab">
+                        <div class="ingredients-grid" id="ingredientes">
+                            <!-- Se llenan dinámicamente -->
+                        </div>
+                    </div>
+
+                    <!-- Procedure Tab -->
+                    <div class="tab-pane" id="procedure-tab">
+                        <div class="procedure-text-block">
+                            <p>
+                                Colocar jitomate, chiles y ajo en una olla con
+                                1/2 litro de agua y hiérvelos hasta que
+                                suavicen.
+                            </p>
+                            <p>Licuar con el agua de cocción y la sal.</p>
+                            <p>
+                                Regresar la salsa al fuego y agregar el resto
+                                del caldo de cocción de pollo, comino, tomillo,
+                                Lincott.
+                            </p>
+                            <p>
+                                Dejar hervir unos minutos más para integrar
+                                sabores.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <script>
+            // Aurora WebGL Background
+            let aurora = null;
+
+            const VERT_SHADER = `
+                attribute vec2 position;
+                void main() {
+                    gl_Position = vec4(position, 0.0, 1.0);
+                }
+            `;
+
+            const FRAG_SHADER = `
+                precision mediump float;
+
+                uniform float uTime;
+                uniform float uAmplitude;
+                uniform vec3 uColorStops[3];
+                uniform vec2 uResolution;
+                uniform float uBlend;
+
+                vec3 permute(vec3 x) {
+                    return mod(((x * 34.0) + 1.0) * x, 289.0);
+                }
+
+                float snoise(vec2 v) {
+                    const vec4 C = vec4(
+                        0.211324865405187, 0.366025403784439,
+                        -0.577350269189626, 0.024390243902439
+                    );
+                    vec2 i  = floor(v + dot(v, C.yy));
+                    vec2 x0 = v - i + dot(i, C.xx);
+                    vec2 i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                    vec4 x12 = x0.xyxy + C.xxzz;
+                    x12.xy -= i1;
+                    i = mod(i, 289.0);
+
+                    vec3 p = permute(
+                        permute(i.y + vec3(0.0, i1.y, 1.0))
+                        + i.x + vec3(0.0, i1.x, 1.0)
+                    );
+
+                    vec3 m = max(
+                        0.5 - vec3(
+                            dot(x0, x0),
+                            dot(x12.xy, x12.xy),
+                            dot(x12.zw, x12.zw)
+                        ),
+                        0.0
+                    );
+                    m = m * m;
+                    m = m * m;
+
+                    vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                    vec3 h = abs(x) - 0.5;
+                    vec3 ox = floor(x + 0.5);
+                    vec3 a0 = x - ox;
+                    m *= 1.79284291400159 - 0.85373472095314 * (a0*a0 + h*h);
+
+                    vec3 g;
+                    g.x  = a0.x  * x0.x  + h.x  * x0.y;
+                    g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                    return 130.0 * dot(m, g);
+                }
+
+                void main() {
+                    vec2 uv = gl_FragCoord.xy / uResolution;
+
+                    // Create color gradient
+                    vec3 color1 = uColorStops[0];
+                    vec3 color2 = uColorStops[1];
+                    vec3 color3 = uColorStops[2];
+
+                    vec3 rampColor;
+                    if (uv.x < 0.5) {
+                        rampColor = mix(color1, color2, uv.x * 2.0);
+                    } else {
+                        rampColor = mix(color2, color3, (uv.x - 0.5) * 2.0);
+                    }
+
+                    float height = snoise(vec2(uv.x * 2.0 + uTime * 0.1, uTime * 0.25)) * 0.5 * uAmplitude;
+                    height = exp(height);
+                    height = (uv.y * 2.0 - height + 0.2);
+                    float intensity = 0.6 * height;
+
+                    float midPoint = 0.20;
+                    float auroraAlpha = smoothstep(midPoint - uBlend * 0.5, midPoint + uBlend * 0.5, intensity);
+
+                    vec3 auroraColor = intensity * rampColor;
+
+                    gl_FragColor = vec4(auroraColor * auroraAlpha, auroraAlpha * 0.8);
+                }
+            `;
+
+            function hexToRgb(hex) {
+                const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+                return result ? [
+                    parseInt(result[1], 16) / 255,
+                    parseInt(result[2], 16) / 255,
+                    parseInt(result[3], 16) / 255
+                ] : [0, 0, 0];
+            }
+
+            function createShader(gl, type, source) {
+                const shader = gl.createShader(type);
+                gl.shaderSource(shader, source);
+                gl.compileShader(shader);
+                if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+                    console.error('Shader compile error:', gl.getShaderInfoLog(shader));
+                    gl.deleteShader(shader);
+                    return null;
+                }
+                return shader;
+            }
+
+            function createProgram(gl, vertexShader, fragmentShader) {
+                const program = gl.createProgram();
+                gl.attachShader(program, vertexShader);
+                gl.attachShader(program, fragmentShader);
+                gl.linkProgram(program);
+                if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+                    console.error('Program link error:', gl.getProgramInfoLog(program));
+                    gl.deleteProgram(program);
+                    return null;
+                }
+                return program;
+            }
+
+            function initAurora() {
+                const canvas = document.getElementById('aurora-canvas');
+                if (!canvas) return;
+
+                const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+                if (!gl) {
+                    console.error('WebGL not supported');
+                    return;
+                }
+
+                // Create shaders
+                const vertexShader = createShader(gl, gl.VERTEX_SHADER, VERT_SHADER);
+                const fragmentShader = createShader(gl, gl.FRAGMENT_SHADER, FRAG_SHADER);
+                const program = createProgram(gl, vertexShader, fragmentShader);
+
+                if (!program) return;
+
+                // Create triangle geometry (covers full screen)
+                const positions = new Float32Array([
+                    -1, -1,
+                    3, -1,
+                    -1, 3
+                ]);
+
+                const buffer = gl.createBuffer();
+                gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+                gl.bufferData(gl.ARRAY_BUFFER, positions, gl.STATIC_DRAW);
+
+                const positionLocation = gl.getAttribLocation(program, 'position');
+                gl.enableVertexAttribArray(positionLocation);
+                gl.vertexAttribPointer(positionLocation, 2, gl.FLOAT, false, 0, 0);
+
+                // Get uniform locations
+                const uniforms = {
+                    uTime: gl.getUniformLocation(program, 'uTime'),
+                    uAmplitude: gl.getUniformLocation(program, 'uAmplitude'),
+                    uColorStops: gl.getUniformLocation(program, 'uColorStops'),
+                    uResolution: gl.getUniformLocation(program, 'uResolution'),
+                    uBlend: gl.getUniformLocation(program, 'uBlend')
+                };
+
+                // Aurora colors (elegant blues and purples)
+                const colorStops = ['#1e40af', '#3b82f6', '#8b5cf6'];
+                const colors = colorStops.map(hexToRgb);
+
+                function resize() {
+                    canvas.width = canvas.offsetWidth;
+                    canvas.height = canvas.offsetHeight;
+                    gl.viewport(0, 0, canvas.width, canvas.height);
+                    gl.uniform2f(uniforms.uResolution, canvas.width, canvas.height);
+                }
+
+                function animate(time) {
+                    gl.useProgram(program);
+
+                    // Clear canvas
+                    gl.clearColor(0, 0, 0, 0);
+                    gl.clear(gl.COLOR_BUFFER_BIT);
+
+                    // Enable blending for transparency
+                    gl.enable(gl.BLEND);
+                    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+                    // Update uniforms
+                    gl.uniform1f(uniforms.uTime, time * 0.001);
+                    gl.uniform1f(uniforms.uAmplitude, 1.0);
+                    gl.uniform3fv(uniforms.uColorStops, colors.flat());
+                    gl.uniform1f(uniforms.uBlend, 0.5);
+
+                    // Draw
+                    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+                    if (aurora && aurora.animationId) {
+                        aurora.animationId = requestAnimationFrame(animate);
+                    }
+                }
+
+                aurora = {
+                    gl,
+                    canvas,
+                    animationId: null,
+                    resize,
+                    start() {
+                        this.resize();
+                        this.animationId = requestAnimationFrame(animate);
+                    },
+                    stop() {
+                        if (this.animationId) {
+                            cancelAnimationFrame(this.animationId);
+                            this.animationId = null;
+                        }
+                    }
+                };
+
+                window.addEventListener('resize', aurora.resize);
+                aurora.start();
+            }
+
+            function stopAurora() {
+                if (aurora) {
+                    aurora.stop();
+                }
+            }
+
+            // Datos exactos del RECETAS.txt
+            const receta = {
+                nombre: "Salsa Roja",
+                base: 1,
+                mlPorPorcion: 2700,
+                ingredientes: [
+                    { nombre: "jitomate", cantidad: 2000, unidad: "g" },
+                    { nombre: "cebolla", cantidad: 300, unidad: "g" },
+                    { nombre: "huajillo", cantidad: 45, unidad: "g" },
+                    { nombre: "ajo entero", cantidad: 40, unidad: "g" },
+                    { nombre: "agua", cantidad: 1000, unidad: "ml" },
+                    { nombre: "caldo de pollo", cantidad: 520, unidad: "ml" },
+                    { nombre: "comino", cantidad: 5, unidad: "g" },
+                    { nombre: "tomillo", cantidad: 5, unidad: "g" },
+                    { nombre: "sal gruesa", cantidad: 30, unidad: "g" },
+                    { nombre: "Lincott", cantidad: 60, unidad: "ml" },
+                ],
+            };
+
+            // Demo recipes database
+            const recipesDatabase = {
+                "salsa-roja": receta,
+            };
+
+            // DOM Elements
+            const landingPage = document.getElementById("landing-page");
+            const recipePage = document.getElementById("recipe-page");
+            const searchInput = document.getElementById("search-input");
+            const suggestions = document.getElementById("suggestions");
+            const backBtn = document.getElementById("back-btn");
+            const printBtn = document.getElementById("print-btn");
+            const input = document.getElementById("porciones");
+            const btnMenos = document.getElementById("btn-menos");
+            const btnMas = document.getElementById("btn-mas");
+            const lista = document.getElementById("ingredientes");
+            const totalMl = document.getElementById("total-ml");
+            const themeToggle = document.getElementById("theme-toggle");
+            const themeIcon = document.getElementById("theme-icon");
+
+            // Tab System
+            const tabBtns = document.querySelectorAll(".tab-btn");
+            const tabPanes = document.querySelectorAll(".tab-pane");
+
+            function switchTab(targetTab) {
+                tabBtns.forEach((btn) => btn.classList.remove("active"));
+                tabPanes.forEach((pane) => pane.classList.remove("active"));
+
+                document
+                    .querySelector(`[data-tab="${targetTab}"]`)
+                    .classList.add("active");
+                document
+                    .getElementById(`${targetTab}-tab`)
+                    .classList.add("active");
+            }
+
+            tabBtns.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const targetTab = btn.getAttribute("data-tab");
+                    switchTab(targetTab);
+                });
+            });
+
+            // Search functionality with error handling
+            let searchTimeout;
+            searchInput.addEventListener("input", (e) => {
+                try {
+                    const query = e.target.value.toLowerCase().trim();
+
+                    clearTimeout(searchTimeout);
+
+                    if (query.length === 0) {
+                        suggestions.style.display = "none";
+                        suggestions.setAttribute("aria-expanded", "false");
+                        return;
+                    }
+
+                    searchTimeout = setTimeout(() => {
+                        if (query.includes("salsa") || query.includes("roja")) {
+                            suggestions.style.display = "block";
+                            suggestions.setAttribute("aria-expanded", "true");
+                        } else {
+                            suggestions.style.display = "none";
+                            suggestions.setAttribute("aria-expanded", "false");
+                        }
+                    }, 100);
+                } catch (error) {
+                    console.error("Error en búsqueda:", error);
+                }
+            });
+
+            // Suggestion click with keyboard support
+            document.addEventListener("click", (e) => {
+                if (e.target.closest(".suggestion-item")) {
+                    const recipeId =
+                        e.target.closest(".suggestion-item").dataset.recipe;
+                    showRecipe(recipeId);
+                } else if (!e.target.closest(".search-container")) {
+                    suggestions.style.display = "none";
+                    suggestions.setAttribute("aria-expanded", "false");
+                }
+            });
+
+            // Keyboard navigation for suggestions
+            document.addEventListener("keydown", (e) => {
+                if (suggestions.style.display === "block") {
+                    const suggestionItems = suggestions.querySelectorAll(".suggestion-item");
+                    const currentFocus = document.activeElement;
+                    let index = Array.from(suggestionItems).indexOf(currentFocus);
+
+                    if (e.key === "ArrowDown") {
+                        e.preventDefault();
+                        index = index < suggestionItems.length - 1 ? index + 1 : 0;
+                        suggestionItems[index].focus();
+                    } else if (e.key === "ArrowUp") {
+                        e.preventDefault();
+                        index = index > 0 ? index - 1 : suggestionItems.length - 1;
+                        suggestionItems[index].focus();
+                    } else if (e.key === "Enter" && currentFocus.classList.contains("suggestion-item")) {
+                        e.preventDefault();
+                        currentFocus.click();
+                    }
+                }
+            });
+
+            // Navigation with error handling
+            function showRecipe(recipeId) {
+                try {
+                    if (!recipesDatabase[recipeId]) {
+                        throw new Error(`Receta no encontrada: ${recipeId}`);
+                    }
+
+                    landingPage.style.display = "none";
+                    recipePage.classList.add("show");
+                    suggestions.style.display = "none";
+                    suggestions.setAttribute("aria-expanded", "false");
+                    renderIngredientes(1);
+
+                    // Stop Aurora animation
+                    stopAurora();
+
+                    // Focus management
+                    document.getElementById("porciones").focus();
+                } catch (error) {
+                    console.error("Error al mostrar receta:", error);
+                    alert("Error al cargar la receta. Por favor intenta de nuevo.");
+                }
+            }
+
+            backBtn.addEventListener("click", () => {
+                recipePage.classList.remove("show");
+                landingPage.style.display = "flex";
+                searchInput.value = "";
+                suggestions.style.display = "none";
+                suggestions.setAttribute("aria-expanded", "false");
+
+                // Restart Aurora animation
+                initAurora();
+
+                // Focus management
+                searchInput.focus();
+            });
+
+            // Theme functionality
+            function setTheme(theme) {
+                document.documentElement.setAttribute("data-theme", theme);
+                localStorage.setItem("theme", theme);
+
+                themeIcon.innerHTML = "";
+                if (theme === "dark") {
+                    themeIcon.setAttribute("data-lucide", "moon");
+                } else {
+                    themeIcon.setAttribute("data-lucide", "sun");
+                }
+                lucide.createIcons();
+            }
+
+            function toggleTheme() {
+                const currentTheme =
+                    document.documentElement.getAttribute("data-theme");
+                const newTheme = currentTheme === "dark" ? "light" : "dark";
+                setTheme(newTheme);
+            }
+
+            const savedTheme = localStorage.getItem("theme") || "light";
+            setTheme(savedTheme);
+            themeToggle.addEventListener("click", toggleTheme);
+
+            // Recipe functionality
+            function formatearCantidad(cantidad, unidad) {
+                if (cantidad < 1 && unidad === "g") {
+                    return (cantidad * 1000).toFixed(0) + " mg";
+                } else if (cantidad < 1) {
+                    return cantidad.toFixed(2) + " " + unidad;
+                } else if (cantidad < 10) {
+                    return cantidad.toFixed(1) + " " + unidad;
+                } else {
+                    return Math.round(cantidad) + " " + unidad;
+                }
+            }
+
+            function renderIngredientes(multiplier) {
+                try {
+                    lista.innerHTML = "";
+
+                    receta.ingredientes.forEach((ing, index) => {
+                        const div = document.createElement("div");
+                        div.className = "ingredient-item";
+                        div.style.setProperty("--index", index);
+                        div.setAttribute("role", "listitem");
+
+                        const cantidad = ing.cantidad * multiplier;
+                        const cantidadFormateada = formatearCantidad(
+                            cantidad,
+                            ing.unidad,
+                        );
+
+                        div.innerHTML = `
+                            <span class="ingredient-name">${ing.nombre}</span>
+                            <span class="ingredient-amount" aria-label="${cantidadFormateada} de ${ing.nombre}">${cantidadFormateada}</span>
+                        `;
+
+                        lista.appendChild(div);
+                    });
+
+                    const totalMlValue = receta.mlPorPorcion * multiplier;
+                    totalMl.textContent = totalMlValue.toLocaleString();
+                    totalMl.setAttribute("aria-label", `Total: ${totalMlValue} mililitros`);
+                } catch (error) {
+                    console.error("Error al renderizar ingredientes:", error);
+                    lista.innerHTML = '<div class="error-message">Error al cargar ingredientes</div>';
+                }
+            }
+
+            function actualizarPorciones() {
+                try {
+                    const porciones = Math.max(
+                        1,
+                        Math.min(10, parseInt(input.value) || 1),
+                    );
+                    input.value = porciones;
+                    renderIngredientes(porciones);
+
+                    // Announce change to screen readers
+                    const announcement = `Actualizado a ${porciones} ${porciones === 1 ? 'porción' : 'porciones'}`;
+                    announceToScreenReader(announcement);
+                } catch (error) {
+                    console.error("Error al actualizar porciones:", error);
+                }
+            }
+
+            // Screen reader announcements
+            function announceToScreenReader(message) {
+                const announcement = document.createElement("div");
+                announcement.setAttribute("aria-live", "polite");
+                announcement.setAttribute("aria-atomic", "true");
+                announcement.className = "sr-only";
+                announcement.textContent = message;
+                document.body.appendChild(announcement);
+                setTimeout(() => document.body.removeChild(announcement), 1000);
+            }
+
+            // Event listeners
+            input.addEventListener("input", actualizarPorciones);
+
+            btnMenos.addEventListener("click", () => {
+                const valor = parseInt(input.value) || 1;
+                if (valor > 1) {
+                    input.value = valor - 1;
+                    actualizarPorciones();
+                }
+            });
+
+            btnMas.addEventListener("click", () => {
+                const valor = parseInt(input.value) || 1;
+                if (valor < 10) {
+                    input.value = valor + 1;
+                    actualizarPorciones();
+                }
+            });
+
+            // PDF Generation - Show popup instead
+            printBtn.addEventListener("click", () => {
+                showPopup();
+            });
+
+            // Popup functionality
+            const popupOverlay = document.getElementById("popup-overlay");
+            const popupClose = document.getElementById("popup-close");
+            const popupVisit = document.getElementById("popup-visit");
+
+            function showPopup() {
+                popupOverlay.classList.add("show");
+                document.body.style.overflow = "hidden";
+            }
+
+            function hidePopup() {
+                popupOverlay.classList.remove("show");
+                document.body.style.overflow = "";
+            }
+
+            popupClose.addEventListener("click", hidePopup);
+
+            popupVisit.addEventListener("click", () => {
+                window.open("https://mvgn.vercel.app", "_blank");
+                hidePopup();
+            });
+
+            popupOverlay.addEventListener("click", (e) => {
+                if (e.target === popupOverlay) {
+                    hidePopup();
+                }
+            });
+
+            // Close popup with ESC
+            document.addEventListener("keydown", (e) => {
+                if (
+                    e.key === "Escape" &&
+                    popupOverlay.classList.contains("show")
+                ) {
+                    hidePopup();
+                }
+            });
+
+            // Initialize with error handling
+            document.addEventListener("DOMContentLoaded", () => {
+                try {
+                    lucide.createIcons();
+                    renderIngredientes(1);
+
+                    // Initialize Aurora background
+                    initAurora();
+                } catch (error) {
+                    console.error("Error al inicializar:", error);
+                }
+            });
+
+            // Error boundary for unhandled errors
+            window.addEventListener('error', (e) => {
+                console.error('Error no manejado:', e.error);
+            });
+
+            window.addEventListener('unhandledrejection', (e) => {
+                console.error('Promise rechazada:', e.reason);
+                e.preventDefault();
+            });
+
+            // Keyboard shortcuts
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    if (recipePage.classList.contains("show")) {
+                        backBtn.click();
+                    }
+                }
+
+                if (
+                    e.key === "Enter" &&
+                    searchInput === document.activeElement
+                ) {
+                    const visibleSuggestion =
+                        document.querySelector(".suggestion-item");
+                    if (
+                        visibleSuggestion &&
+                        suggestions.style.display === "block"
+                    ) {
+                        visibleSuggestion.click();
+                    }
+                }
+            });
+        </script>
+    </body>
+</html>

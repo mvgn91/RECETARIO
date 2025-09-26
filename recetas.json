@@ -1,0 +1,129 @@
+{
+  "salsa-roja": {
+    "nombre": "🌶️ Salsa Roja",
+    "base": 2700,
+    "unidad": "ml",
+    "labelPorciones": "¿Cuántos ml quieres preparar?",
+    "ingredientes": [
+      { "nombre": "jitomate", "cantidad": 2000, "unidad": "g" },
+      { "nombre": "cebolla", "cantidad": 300, "unidad": "g" },
+      { "nombre": "chile guajillo", "cantidad": 45, "unidad": "g" },
+      { "nombre": "ajo entero", "cantidad": 40, "unidad": "g" },
+      { "nombre": "agua", "cantidad": 1000, "unidad": "ml" },
+      { "nombre": "caldo de pollo", "cantidad": 520, "unidad": "ml" },
+      { "nombre": "comino", "cantidad": 5, "unidad": "g" },
+      { "nombre": "tomillo", "cantidad": 5, "unidad": "g" },
+      { "nombre": "sal gruesa", "cantidad": 30, "unidad": "g" },
+      { "nombre": "aceite vegetal", "cantidad": 60, "unidad": "ml" }
+    ],
+    "procedimiento": [
+      "Colocar jitomate, chiles y ajo en una olla con 1/2 litro de agua y hiérvelos hasta que suavicen.",
+      "Licuar con el agua de cocción y la sal.",
+      "Regresar la salsa al fuego y agregar el resto del caldo de pollo, comino, tomillo y aceite.",
+      "Dejar hervir unos minutos más para integrar sabores.",
+      "La salsa estará lista cuando tenga consistencia homogénea."
+    ]
+  },
+  "brownies": {
+    "nombre": "🍫 Brownies",
+    "base": 16,
+    "unidad": "piezas",
+    "labelPorciones": "¿Cuántas piezas quieres hacer?",
+    "ingredientes": [
+      { "nombre": "harina", "cantidad": 200, "unidad": "g" },
+      { "nombre": "azúcar", "cantidad": 300, "unidad": "g" },
+      { "nombre": "huevos", "cantidad": 3, "unidad": "pz" },
+      { "nombre": "chocolate oscuro", "cantidad": 200, "unidad": "g" },
+      { "nombre": "mantequilla", "cantidad": 150, "unidad": "g" },
+      { "nombre": "polvo de hornear", "cantidad": 5, "unidad": "g" },
+      { "nombre": "sal", "cantidad": 2, "unidad": "g" },
+      { "nombre": "vainilla", "cantidad": 5, "unidad": "ml" }
+    ],
+    "procedimiento": [
+      "Precalentar el horno a 180°C.",
+      "Derretir el chocolate con la mantequilla a baño maría.",
+      "Batir los huevos con el azúcar hasta que blanqueen.",
+      "Incorporar el chocolate derretido y la vainilla.",
+      "Agregar la harina, polvo de hornear y sal tamizados.",
+      "Verter en molde engrasado y hornear por 25-30 minutos."
+    ]
+  },
+  "galletas": {
+    "nombre": "🍪 Galletas de Chocolate",
+    "base": 24,
+    "unidad": "galletas",
+    "labelPorciones": "¿Cuántas galletas quieres hacer?",
+    "ingredientes": [
+      { "nombre": "harina", "cantidad": 250, "unidad": "g" },
+      { "nombre": "mantequilla", "cantidad": 125, "unidad": "g" },
+      { "nombre": "azúcar morena", "cantidad": 100, "unidad": "g" },
+      { "nombre": "azúcar blanca", "cantidad": 50, "unidad": "g" },
+      { "nombre": "huevo", "cantidad": 1, "unidad": "pz" },
+      { "nombre": "chispas de chocolate", "cantidad": 150, "unidad": "g" },
+      { "nombre": "bicarbonato", "cantidad": 3, "unidad": "g" },
+      { "nombre": "sal", "cantidad": 2, "unidad": "g" },
+      { "nombre": "vainilla", "cantidad": 5, "unidad": "ml" }
+    ],
+    "procedimiento": [
+      "Precalentar el horno a 190°C.",
+      "Cremar la mantequilla con ambos azúcares.",
+      "Agregar el huevo y la vainilla.",
+      "Incorporar la harina, bicarbonato y sal.",
+      "Añadir las chispas de chocolate.",
+      "Formar bolitas y colocar en charola.",
+      "Hornear por 10-12 minutos hasta dorar ligeramente."
+    ]
+  },
+  "pasta-alfredo": {
+    "nombre": "🍝 Pasta Alfredo",
+    "base": 4,
+    "unidad": "porciones",
+    "labelPorciones": "¿Para cuántas personas?",
+    "ingredientes": [
+      { "nombre": "pasta fettuccine", "cantidad": 400, "unidad": "g" },
+      { "nombre": "queso parmesano rallado", "cantidad": 150, "unidad": "g" },
+      { "nombre": "mantequilla", "cantidad": 100, "unidad": "g" },
+      { "nombre": "crema para batir", "cantidad": 200, "unidad": "ml" },
+      { "nombre": "ajo picado", "cantidad": 15, "unidad": "g" },
+      { "nombre": "pimienta negra", "cantidad": 2, "unidad": "g" },
+      { "nombre": "sal", "cantidad": 5, "unidad": "g" },
+      { "nombre": "perejil fresco", "cantidad": 20, "unidad": "g" }
+    ],
+    "procedimiento": [
+      "Cocinar la pasta en agua hirviendo con sal según instrucciones del paquete.",
+      "En una sartén grande, derretir la mantequilla a fuego medio.",
+      "Agregar el ajo y cocinar por 1 minuto hasta fragante.",
+      "Añadir la crema y llevar a hervor suave.",
+      "Incorporar el queso parmesano gradualmente, batiendo constantemente.",
+      "Agregar la pasta escurrida y mezclar bien.",
+      "Sazonar con sal y pimienta al gusto.",
+      "Servir inmediatamente decorado con perejil fresco."
+    ]
+  },
+  "panqueques": {
+    "nombre": "🥞 Panqueques",
+    "base": 8,
+    "unidad": "panqueques",
+    "labelPorciones": "¿Cuántos panqueques quieres hacer?",
+    "ingredientes": [
+      { "nombre": "harina", "cantidad": 200, "unidad": "g" },
+      { "nombre": "leche", "cantidad": 300, "unidad": "ml" },
+      { "nombre": "huevos", "cantidad": 2, "unidad": "pz" },
+      { "nombre": "azúcar", "cantidad": 30, "unidad": "g" },
+      { "nombre": "polvo de hornear", "cantidad": 10, "unidad": "g" },
+      { "nombre": "sal", "cantidad": 3, "unidad": "g" },
+      { "nombre": "mantequilla derretida", "cantidad": 50, "unidad": "g" },
+      { "nombre": "vainilla", "cantidad": 5, "unidad": "ml" }
+    ],
+    "procedimiento": [
+      "Mezclar harina, azúcar, polvo de hornear y sal en un bowl.",
+      "En otro recipiente, batir huevos con leche y vainilla.",
+      "Combinar ingredientes húmedos con secos hasta formar masa homogénea.",
+      "Incorporar la mantequilla derretida.",
+      "Dejar reposar la masa 5 minutos.",
+      "Calentar sartén antiadherente a fuego medio.",
+      "Verter 1/4 taza de masa por panqueque.",
+      "Cocinar hasta que aparezcan burbujas, voltear y cocinar 1 minuto más."
+    ]
+  }
+}
